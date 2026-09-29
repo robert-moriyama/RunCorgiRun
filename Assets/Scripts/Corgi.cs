@@ -25,7 +25,7 @@ public class Corgi : MonoBehaviour
         return transform.position;
     }
     
-    private void FaceCorrectDirection(Vector2 direction) 
+    public void FaceCorrectDirection(Vector2 direction) 
     {
         // If moving right
         if (direction.x > 0) 
