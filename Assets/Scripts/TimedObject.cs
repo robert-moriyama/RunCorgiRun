@@ -10,7 +10,6 @@ public class TimedObject : MonoBehaviour
     {
         // Start death clock
         StartCoroutine(CountdownUntilDeath());
-
     }
     
     // Countdown and then go away

@@ -9,4 +9,12 @@ public static class GameParameters
 
     public static float BeerMinimumSecondsToWait = 1f;
     public static float BeerMaximumSecondsToWait = 3f;
+
+    public static float BoneSecondsOnScreen = 2f;
+    public static float BoneMinimumSecondsToWait = 2f;
+    public static float BoneMaximumSecondsToWait = 5f;
+    
+    public static float PillSecondsOnScreen = 3f;
+    public static float PillMinimumSecondsToWait = 3f;
+    public static float PillMaximumSecondsToWait = 6f;
 }
