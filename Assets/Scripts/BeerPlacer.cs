@@ -18,7 +18,8 @@ public class BeerPlacer : MonoBehaviour
     IEnumerator CountdownUntilCreation()
     {
         isOkToCreate = false;
-        yield return new WaitForSeconds(3f);
+        float secondsToWait = Random.Range(GameParameters.BeerMinimumSecondsToWait, GameParameters.BeerMaximumSecondsToWait);
+        yield return new WaitForSeconds(secondsToWait);
         Place();
         isOkToCreate = true;
     }
