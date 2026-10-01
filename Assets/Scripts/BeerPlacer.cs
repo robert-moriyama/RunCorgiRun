@@ -5,15 +5,22 @@ public class BeerPlacer : MonoBehaviour
 {
     public GameObject BeerPrefab;
 
+    private bool isOkToCreate = true;
+
     public void Update()
     {
-        StartCoroutine(CountdownUntilCreation());
+        if (isOkToCreate)
+        {
+            StartCoroutine(CountdownUntilCreation());
+        }
     }
 
     IEnumerator CountdownUntilCreation()
     {
+        isOkToCreate = false;
         yield return new WaitForSeconds(3f);
         Place();
+        isOkToCreate = true;
     }
     
     public void Place()
