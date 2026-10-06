@@ -617,6 +617,7 @@ GameObject:
   - component: {fileID: 2018988058}
   - component: {fileID: 2018988059}
   - component: {fileID: 2018988060}
+  - component: {fileID: 2018988061}
   m_Layer: 0
   m_Name: Placers
   m_TagString: Untagged
@@ -694,6 +695,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fe9b5e592b09423e8c3b238465c0f95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PillPlacer
+--- !u!114 &2018988061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018988055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e755fc9272de4010b64f49e5f8ccd57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaterBowlPlacer
+  TimedObjectPrefab: {fileID: 938227761078328173, guid: ba6fa8789f9b848ff8f2b6c157f1de78, type: 3}
+  MinimumSecondsToWait: 0.5
+  MaximumSecondsToWait: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
