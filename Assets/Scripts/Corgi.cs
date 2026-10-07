@@ -24,8 +24,21 @@ public class Corgi : MonoBehaviour
     {
         return transform.position;
     }
+
+    public void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Beer"))
+        {
+            print("beer is beer");
+        }
+
+        if (other.gameObject.CompareTag("Bone"))
+        {
+            print("bone is bone");
+        }
+    }
     
-    public void FaceCorrectDirection(Vector2 direction) 
+    private void FaceCorrectDirection(Vector2 direction) 
     {
         // If moving right
         if (direction.x > 0) 
