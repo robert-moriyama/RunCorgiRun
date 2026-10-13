@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Corgi : MonoBehaviour
@@ -6,7 +7,8 @@ public class Corgi : MonoBehaviour
     public Sprite DrunkSprite;
     
     private SpriteRenderer corgiSpriteRenderer;
-    private bool isDrunk;
+    private bool isDrunk = false;
+    private bool areControlsReversed = false;
 
     public void Awake()
     {
@@ -51,11 +53,31 @@ public class Corgi : MonoBehaviour
     {
         isDrunk = true;
         ChangeToDrunkSprite();
-        // Reverse controls
-        // Start timer
-        // When timer is done, sober up
+        StartSoberingUp();
     }
 
+    private void StartSoberingUp()
+    {
+        StartCoroutine(CountdownUntilSober());
+    }
+
+    IEnumerator CountdownUntilSober()
+    {
+        yield return new WaitForSeconds(GameParameters.CorgiDrunkSeconds);
+        SoberUp();
+    }
+
+    private void SoberUp()
+    {
+        isDrunk = false;
+        ChangeToNormalSprite();
+    }
+
+    private void ChangeToNormalSprite()
+    {
+        corgiSpriteRenderer.sprite = NormalSprite;
+    }
+    
     private void ChangeToDrunkSprite()
     {
         corgiSpriteRenderer.sprite = DrunkSprite;
