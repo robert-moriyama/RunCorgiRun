@@ -1,16 +1,16 @@
+using System.Collections;
 using UnityEngine;
 
-public class MoonshinePlacer : MonoBehaviour
+public class MoonshinePlacer : TimedObjectPlacer
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Start()
     {
-        
+        MinimumSecondsToWait = GameParameters.MoonshineMinimumSecondsToWait;
+        MaximumSecondsToWait = GameParameters.MoonshineMaximumSecondsToWait;
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void Place()
     {
-        
+        Instantiate(TimedObjectPrefab, SpawnTools.RandomTopOfScreenLocationWorldSpace(), Quaternion.identity);
     }
 }

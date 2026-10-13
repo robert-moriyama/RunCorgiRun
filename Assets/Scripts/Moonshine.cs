@@ -1,16 +1,10 @@
 using UnityEngine;
 
-public class Moonshine : MonoBehaviour
+public class Moonshine : TimedObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        secondsOnScreen = GameParameters.MoonshineSecondsOnScreen;
+        base.Start();
     }
 }

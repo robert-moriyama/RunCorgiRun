@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Corgi : MonoBehaviour
 {
@@ -8,11 +10,41 @@ public class Corgi : MonoBehaviour
     
     private SpriteRenderer corgiSpriteRenderer;
     private bool isDrunk = false;
+    private bool isPlastered = false;
     private Coroutine soberUpCoroutine;
 
     public void Awake()
     {
         corgiSpriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    public void Update()
+    {
+        if (isPlastered)
+        {
+            MoveRandomly();
+        }
+    }
+
+    private void MoveRandomly()
+    {
+        int direction = Random.Range(0, 4);
+
+        switch (direction)
+        {
+            case 0:
+                Move(new Vector2(1, 0));
+                break;
+            case 1:
+                Move(new Vector2(-1, 0));
+                break;
+            case 2:
+                Move(new Vector2(0, 1));
+                break;
+            case 3:
+                Move(new Vector2(0, -1));
+                break;
+        }
     }
 
     public void Move(Vector2 direction)
@@ -45,6 +77,15 @@ public class Corgi : MonoBehaviour
         return transform.position;
     }
 
+    public void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.tag == "Moonshine")
+        {
+            Destroy(other.gameObject);
+            GetPlastered();
+        }
+    }
+    
     public void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Beer")
@@ -64,11 +105,22 @@ public class Corgi : MonoBehaviour
         }
     }
 
+    private void Inebriate()
+    {
+        ChangeToDrunkSprite();
+        StartSoberingUp();
+    }
+    
+    private void GetPlastered()
+    {
+        isPlastered = true;
+        Inebriate();
+    }
+    
     private void GetDrunk()
     {
         isDrunk = true;
-        ChangeToDrunkSprite();
-        StartSoberingUp();
+        Inebriate();
     }
 
     private void StartSoberingUp()
@@ -90,6 +142,7 @@ public class Corgi : MonoBehaviour
     private void SoberUp()
     {
         isDrunk = false;
+        isPlastered = false;
         ChangeToNormalSprite();
     }
 

@@ -695,6 +695,7 @@ GameObject:
   - component: {fileID: 2018988059}
   - component: {fileID: 2018988060}
   - component: {fileID: 2018988061}
+  - component: {fileID: 2018988062}
   m_Layer: 0
   m_Name: Placers
   m_TagString: Untagged
@@ -787,6 +788,21 @@ MonoBehaviour:
   TimedObjectPrefab: {fileID: 938227761078328173, guid: ba6fa8789f9b848ff8f2b6c157f1de78, type: 3}
   MinimumSecondsToWait: 0.5
   MaximumSecondsToWait: 1
+--- !u!114 &2018988062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018988055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b0bc27c93fb8401db41b5d05508096e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonshinePlacer
+  TimedObjectPrefab: {fileID: 1888783398708516036, guid: f749bca0492cf420e94c8abd259994c3, type: 3}
+  MinimumSecondsToWait: 1
+  MaximumSecondsToWait: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
