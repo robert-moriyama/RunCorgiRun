@@ -2,7 +2,11 @@ using UnityEngine;
 
 public class Corgi : MonoBehaviour
 {
+    public Sprite NormalSprite;
+    public Sprite DrunkSprite;
+    
     private SpriteRenderer corgiSpriteRenderer;
+    private bool isDrunk;
 
     public void Awake()
     {
@@ -25,17 +29,36 @@ public class Corgi : MonoBehaviour
         return transform.position;
     }
 
-    public void OnCollisionEnter2D(Collision2D other)
+    public void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Beer"))
+        if (other.tag == "Beer")
         {
-            print("beer is beer");
+            GetDrunk();
         }
 
-        if (other.gameObject.CompareTag("Bone"))
+        if (other.tag == "Bone")
         {
-            print("bone is bone");
+            print("Bone collided");
         }
+
+        if (other.tag == "Pill")
+        {
+            print("Pill collided");
+        }
+    }
+
+    private void GetDrunk()
+    {
+        isDrunk = true;
+        ChangeToDrunkSprite();
+        // Reverse controls
+        // Start timer
+        // When timer is done, sober up
+    }
+
+    private void ChangeToDrunkSprite()
+    {
+        corgiSpriteRenderer.sprite = DrunkSprite;
     }
     
     private void FaceCorrectDirection(Vector2 direction) 
