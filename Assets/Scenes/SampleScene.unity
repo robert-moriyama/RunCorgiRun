@@ -531,6 +531,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab3bc1e05a2f941f8974ba278cbe17f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Corgi
+  NormalSprite: {fileID: 21300000, guid: 546cbc5213b0248ff895b84062f9a7bb, type: 3}
+  DrunkSprite: {fileID: 21300000, guid: a22ea4b572a794bf2b9d578ef7a107ae, type: 3}
 --- !u!212 &1956441434
 SpriteRenderer:
   serializedVersion: 3

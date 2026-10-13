@@ -17,13 +17,27 @@ public class Corgi : MonoBehaviour
 
     public void Move(Vector2 direction)
     {
-        // Face the right direction
+        direction = ApplyDrunkenness(direction);
+        
         FaceCorrectDirection(direction);
         
         Vector2 movement = direction * GameParameters.CorgiMoveSpeed * Time.deltaTime;
         corgiSpriteRenderer.transform.Translate(movement);
         
         corgiSpriteRenderer.transform.position = SpriteTools.ConstrainToScreen(corgiSpriteRenderer);
+    }
+
+    private Vector2 ApplyDrunkenness(Vector2 direction)
+    {
+        if (!isDrunk)
+        {
+            return direction;
+        }
+
+        direction.x = direction.x * -1;
+        direction.y = direction.y * -1;
+        
+        return direction;
     }
     
     public Vector3 GetPosition()
