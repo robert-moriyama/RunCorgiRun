@@ -8,7 +8,7 @@ public class Corgi : MonoBehaviour
     
     private SpriteRenderer corgiSpriteRenderer;
     private bool isDrunk = false;
-    private bool areControlsReversed = false;
+    private Coroutine soberUpCoroutine;
 
     public void Awake()
     {
@@ -58,7 +58,12 @@ public class Corgi : MonoBehaviour
 
     private void StartSoberingUp()
     {
-        StartCoroutine(CountdownUntilSober());
+        if (soberUpCoroutine != null)
+        {
+            StopCoroutine(soberUpCoroutine);
+        }
+        
+        soberUpCoroutine = StartCoroutine(CountdownUntilSober());
     }
 
     IEnumerator CountdownUntilSober()
