@@ -36,6 +36,7 @@ public class Corgi : MonoBehaviour
         if (other.tag == "Beer")
         {
             GetDrunk();
+            Destroy(other.gameObject);
         }
 
         if (other.tag == "Bone")
