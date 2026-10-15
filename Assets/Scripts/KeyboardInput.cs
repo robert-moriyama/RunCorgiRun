@@ -14,22 +14,22 @@ public class KeyboardInput : MonoBehaviour
         if (keyboard.wKey.isPressed)
         {
             // Move the corgi up
-            Corgi.Move(Vector2.up);
+            Corgi.MoveManually(Vector2.up);
         }
         if (keyboard.aKey.isPressed)
         {
             // Move the corgi left
-            Corgi.Move(Vector2.left);
+            Corgi.MoveManually(Vector2.left);
         }
         if (keyboard.sKey.isPressed)
         {
             // Move the corgi down
-            Corgi.Move(Vector2.down);
+            Corgi.MoveManually(Vector2.down);
         }
         if (keyboard.dKey.isPressed)
         {
             // Move the corgi right
-            Corgi.Move(Vector2.right);
+            Corgi.MoveManually(Vector2.right);
         }
 
         if (keyboard.spaceKey.wasPressedThisFrame)

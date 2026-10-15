@@ -9,9 +9,12 @@ public class Corgi : MonoBehaviour
     public Sprite DrunkSprite;
     
     private SpriteRenderer corgiSpriteRenderer;
+    private Coroutine soberUpCoroutine;
     private bool isDrunk = false;
     private bool isPlastered = false;
-    private Coroutine soberUpCoroutine;
+
+    private int randomMoveCounter = 0;
+    private int lastRandomDirection = 0;
 
     public void Awake()
     {
@@ -28,7 +31,14 @@ public class Corgi : MonoBehaviour
 
     private void MoveRandomly()
     {
-        int direction = Random.Range(0, 4);
+        int direction = lastRandomDirection;
+        
+        if (randomMoveCounter == 0)
+        {
+            // Pick a new direction
+            direction = UnityEngine.Random.Range(0, 4);
+            randomMoveCounter = UnityEngine.Random.Range(GameParameters.RandomMoveCounterMinimumFramesToWait, GameParameters.RandomMoveCounterMaximumFramesToWait);
+        }
 
         switch (direction)
         {
@@ -45,8 +55,18 @@ public class Corgi : MonoBehaviour
                 Move(new Vector2(0, -1));
                 break;
         }
+        
+        randomMoveCounter--;
     }
 
+    public void MoveManually(Vector2 direction)
+    {
+        if (!isPlastered)
+        {
+            Move(direction);
+        }
+    }
+    
     public void Move(Vector2 direction)
     {
         direction = ApplyDrunkenness(direction);
@@ -88,20 +108,29 @@ public class Corgi : MonoBehaviour
     
     public void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Beer")
+        if (other.gameObject.tag == "Beer")
         {
             GetDrunk();
             Destroy(other.gameObject);
         }
-
-        if (other.tag == "Bone")
+        
+        if (other.gameObject.tag == "Pill")
         {
-            print("Bone collided");
+            SoberUp();
+            Destroy(other.gameObject);
         }
 
-        if (other.tag == "Pill")
+        if (other.gameObject.tag == "Bone")
         {
-            print("Pill collided");
+            Destroy(other.gameObject);
+            ScoreKeeper.AddPoint();
+            print("Score is: " + ScoreKeeper.GetScore());
+        }
+
+        if (other.gameObject.tag == "Moonshine")
+        {
+            GetPlastered();
+            Destroy(other.gameObject);
         }
     }
 

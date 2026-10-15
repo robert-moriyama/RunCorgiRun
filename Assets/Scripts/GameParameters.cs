@@ -26,4 +26,7 @@ public static class GameParameters
     public static float MoonshineSecondsOnScreen = 5f;
     public static float MoonshineMinimumSecondsToWait = 0.5f;
     public static float MoonshineMaximumSecondsToWait = 2f;
+
+    public static int RandomMoveCounterMinimumFramesToWait = 60;
+    public static int RandomMoveCounterMaximumFramesToWait = 240;
 }
