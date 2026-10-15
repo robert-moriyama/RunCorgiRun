@@ -5,6 +5,8 @@ using Random = UnityEngine.Random;
 
 public class Corgi : MonoBehaviour
 {
+    public UI UI;
+    
     public Sprite NormalSprite;
     public Sprite DrunkSprite;
     
@@ -124,7 +126,7 @@ public class Corgi : MonoBehaviour
         {
             Destroy(other.gameObject);
             ScoreKeeper.AddPoint();
-            print("Score is: " + ScoreKeeper.GetScore());
+            UI.SetScoreText(ScoreKeeper.GetScore());
         }
 
         if (other.gameObject.tag == "Moonshine")
