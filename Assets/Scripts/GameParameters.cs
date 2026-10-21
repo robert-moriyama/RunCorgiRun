@@ -2,7 +2,9 @@ using UnityEngine;
 
 public static class GameParameters
 {
-    public static float CorgiMoveSpeed = 15f;
+    public static int GameDurationInSeconds = 5;
+    
+    public static float CorgiMoveSpeed = 7f;
     public static float CorgiDrunkSeconds = 6f;
 
     public static float PoopSecondsOnScreen = 5f;
