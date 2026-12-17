@@ -259,8 +259,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2056453288}
-  - {fileID: 1408352064}
   - {fileID: 2041037096}
+  - {fileID: 1408352064}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -398,7 +398,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 97583208}
         m_TargetAssemblyTypeName: Game, Assembly-CSharp
-        m_MethodName: OnStartButtonClicked
+        m_MethodName: OnPlayAgainButtonClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -904,6 +904,7 @@ MonoBehaviour:
   TimeText: {fileID: 514845334}
   GameTimer: {fileID: 24908208}
   StartScreenCanvasGroup: {fileID: 1408352067}
+  GameOverScreenCanvasGroup: {fileID: 2041037097}
 --- !u!4 &853310058
 Transform:
   m_ObjectHideFlags: 0
@@ -1692,7 +1693,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2041037096
 RectTransform:
   m_ObjectHideFlags: 0

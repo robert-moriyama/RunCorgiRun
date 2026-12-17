@@ -8,6 +8,7 @@ public class UI : MonoBehaviour
     public GameTimer GameTimer;
     
     public CanvasGroup StartScreenCanvasGroup;
+    public CanvasGroup GameOverScreenCanvasGroup;
     
     public void SetScoreText(int score)
     {
@@ -27,5 +28,15 @@ public class UI : MonoBehaviour
     public void ShowStartScreen()
     {
         CanvasGroupDisplayer.Show(StartScreenCanvasGroup);
+    }
+    
+    public void HideGameOverScreen()
+    {
+        CanvasGroupDisplayer.Hide(GameOverScreenCanvasGroup);
+    }
+    
+    public void ShowGameOverScreen()
+    {
+        CanvasGroupDisplayer.Show(GameOverScreenCanvasGroup);
     }
 }
