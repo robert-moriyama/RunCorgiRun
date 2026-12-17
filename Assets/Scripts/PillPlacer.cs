@@ -1,16 +1,10 @@
 using UnityEngine;
 
-public class PillPlacer : MonoBehaviour
+public class PillPlacer : TimedObjectPlacer
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        MinimumSecondsToWait = GameParameters.PillMinimumSecondsToWait;
+        MaximumSecondsToWait = GameParameters.PillMaximumSecondsToWait;
     }
 }

@@ -299,6 +299,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game
   GameTimer: {fileID: 24908208}
   UI: {fileID: 853310057}
+  Corgi: {fileID: 1956441433}
+  BeerPlacer: {fileID: 2018988058}
+  BonePlacer: {fileID: 2018988059}
+  PillPlacer: {fileID: 2018988060}
+  MoonshinePlacer: {fileID: 2018988062}
 --- !u!4 &97583209
 Transform:
   m_ObjectHideFlags: 0
@@ -1645,6 +1650,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fe9b5e592b09423e8c3b238465c0f95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PillPlacer
+  TimedObjectPrefab: {fileID: 6869353434189880495, guid: 7614dc1daa57d4b69aa02cadf45fbe14, type: 3}
+  MinimumSecondsToWait: 1
+  MaximumSecondsToWait: 3
 --- !u!114 &2018988061
 MonoBehaviour:
   m_ObjectHideFlags: 0

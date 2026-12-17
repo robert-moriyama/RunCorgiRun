@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class TimedObjectPlacer : MonoBehaviour
@@ -9,12 +11,50 @@ public class TimedObjectPlacer : MonoBehaviour
     public float MaximumSecondsToWait = 3f;
         
     private bool isOkToCreate = true;
+    private bool isActive = false;
+    private Coroutine countdownCoroutine;
 
     public void Update()
     {
+        if (!isActive)
+        {
+            return;
+        }
+        
         if (isOkToCreate)
         {
-            StartCoroutine(CountdownUntilCreation());
+            countdownCoroutine = StartCoroutine(CountdownUntilCreation());
+        }
+    }
+
+    public void StartPlacing()
+    {
+        isActive = true;
+        isOkToCreate = true;
+    }
+
+    public void StopPlacing()
+    {
+        isActive = false;
+        isOkToCreate = false;
+
+        if (countdownCoroutine != null)
+        {
+            StopCoroutine(countdownCoroutine);
+        }
+
+        CleanupPlacedObjects();
+    }
+
+    public void CleanupPlacedObjects()
+    {
+        // find all the objects we placed that are still on the board
+        List<GameObject> placedObjects = GameObject.FindGameObjectsWithTag(TimedObjectPrefab.tag).ToList();
+        
+        // destroy them
+        for (int i = 0; i < placedObjects.Count; i++)
+        {
+            Destroy(placedObjects[i]);
         }
     }
 

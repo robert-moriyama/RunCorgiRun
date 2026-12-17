@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 public class Corgi : MonoBehaviour
 {
     public UI UI;
+    public Game Game;
     
     public Sprite NormalSprite;
     public Sprite DrunkSprite;
@@ -29,6 +30,15 @@ public class Corgi : MonoBehaviour
         {
             MoveRandomly();
         }
+    }
+
+    public void Reset()
+    {
+        isPlastered = false;
+        isDrunk = false;
+        ChangeToNormalSprite();
+        corgiSpriteRenderer.flipX = false;
+        transform.position = Vector3.zero;
     }
 
     private void MoveRandomly()
@@ -64,10 +74,17 @@ public class Corgi : MonoBehaviour
 
     public void MoveManually(Vector2 direction)
     {
-        if (!isPlastered)
+        if (!Game.IsPlaying())
         {
-            Move(direction);
+            return;
         }
+        
+        if (isPlastered)
+        {
+            return;
+        }
+        
+        Move(direction);
     }
     
     public void Move(Vector2 direction)
