@@ -40,6 +40,7 @@ public class Corgi : MonoBehaviour
             // Pick a new direction
             direction = UnityEngine.Random.Range(0, 4);
             randomMoveCounter = UnityEngine.Random.Range(GameParameters.RandomMoveCounterMinimumFramesToWait, GameParameters.RandomMoveCounterMaximumFramesToWait);
+            lastRandomDirection = direction;
         }
 
         switch (direction)
