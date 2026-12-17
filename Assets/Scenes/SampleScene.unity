@@ -1408,6 +1408,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Corgi
   UI: {fileID: 853310057}
+  Game: {fileID: 97583208}
   NormalSprite: {fileID: 21300000, guid: 546cbc5213b0248ff895b84062f9a7bb, type: 3}
   DrunkSprite: {fileID: 21300000, guid: a22ea4b572a794bf2b9d578ef7a107ae, type: 3}
 --- !u!212 &1956441434
@@ -1571,7 +1572,6 @@ GameObject:
   - component: {fileID: 2018988058}
   - component: {fileID: 2018988059}
   - component: {fileID: 2018988060}
-  - component: {fileID: 2018988061}
   - component: {fileID: 2018988062}
   m_Layer: 0
   m_Name: Placers
@@ -1653,21 +1653,6 @@ MonoBehaviour:
   TimedObjectPrefab: {fileID: 6869353434189880495, guid: 7614dc1daa57d4b69aa02cadf45fbe14, type: 3}
   MinimumSecondsToWait: 1
   MaximumSecondsToWait: 3
---- !u!114 &2018988061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2018988055}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e755fc9272de4010b64f49e5f8ccd57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaterBowlPlacer
-  TimedObjectPrefab: {fileID: 938227761078328173, guid: ba6fa8789f9b848ff8f2b6c157f1de78, type: 3}
-  MinimumSecondsToWait: 0.5
-  MaximumSecondsToWait: 1
 --- !u!114 &2018988062
 MonoBehaviour:
   m_ObjectHideFlags: 0
