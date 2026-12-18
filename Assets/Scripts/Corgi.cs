@@ -7,6 +7,7 @@ public class Corgi : MonoBehaviour
 {
     public UI UI;
     public Game Game;
+    public Sounds Sounds;
     
     public Sprite NormalSprite;
     public Sprite DrunkSprite;
@@ -122,6 +123,7 @@ public class Corgi : MonoBehaviour
         if (other.gameObject.tag == "Moonshine")
         {
             Destroy(other.gameObject);
+            Sounds.PlayMoonshineSound();
             GetPlastered();
         }
     }
@@ -131,12 +133,14 @@ public class Corgi : MonoBehaviour
         if (other.gameObject.tag == "Beer")
         {
             GetDrunk();
+            Sounds.PlayBeerSound();
             Destroy(other.gameObject);
         }
         
         if (other.gameObject.tag == "Pill")
         {
             SoberUp();
+            Sounds.PlayPillSound();
             Destroy(other.gameObject);
         }
 
@@ -144,6 +148,7 @@ public class Corgi : MonoBehaviour
         {
             Destroy(other.gameObject);
             ScoreKeeper.AddPoint();
+            Sounds.PlayBoneSound();
             UI.SetScoreText(ScoreKeeper.GetScore());
         }
 

@@ -11,6 +11,7 @@ public class Game : MonoBehaviour
     public PillPlacer PillPlacer;
     public MoonshinePlacer MoonshinePlacer;
     public Music Music;
+    public Sounds Sounds;
     
     private bool isGameRunning = false;
 
@@ -37,6 +38,7 @@ public class Game : MonoBehaviour
     public void OnStartButtonClicked()
     {
         UI.HideStartScreen();
+        Sounds.PlayPoopSound();
         InitializeGame();
     }
 
