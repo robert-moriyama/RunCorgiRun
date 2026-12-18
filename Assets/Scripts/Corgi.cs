@@ -8,6 +8,7 @@ public class Corgi : MonoBehaviour
     public UI UI;
     public Game Game;
     public Sounds Sounds;
+    public ParticleSystem BubbleParticles;
     
     public Sprite NormalSprite;
     public Sprite DrunkSprite;
@@ -163,6 +164,7 @@ public class Corgi : MonoBehaviour
     {
         ChangeToDrunkSprite();
         StartSoberingUp();
+        BubbleParticles.Play();
     }
     
     private void GetPlastered()
@@ -198,6 +200,7 @@ public class Corgi : MonoBehaviour
         isDrunk = false;
         isPlastered = false;
         ChangeToNormalSprite();
+        BubbleParticles.Stop();
     }
 
     private void ChangeToNormalSprite()
